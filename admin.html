@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>后台录入 - AI 技术接待中心</title>
+<style>
+:root{--bg:#050816;--panel:rgba(15,23,42,.82);--line:rgba(148,163,184,.18);--text:#e5e7eb;--muted:#94a3b8;--blue:#38bdf8;--purple:#818cf8;--green:#22c55e;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);background:radial-gradient(circle at 10% 8%,rgba(56,189,248,.22),transparent 30%),radial-gradient(circle at 88% 0%,rgba(129,140,248,.22),transparent 35%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.wrap{position:relative;z-index:1;width:min(1280px,calc(100% - 28px));margin:0 auto;padding:24px 0}.glass{background:var(--panel);border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(22px);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.header{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:22px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:900;color:#06101f}.brand h1{margin:0;font-size:22px}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.nav a,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border-radius:14px;border:1px solid rgba(56,189,248,.25);color:#e0f2fe;background:rgba(56,189,248,.1);text-decoration:none;cursor:pointer}.btn.primary{border:0;color:#06101f;background:linear-gradient(135deg,var(--blue),#a5b4fc);font-weight:800}.btn.danger{border-color:rgba(251,113,133,.35);color:#fecdd3;background:rgba(251,113,133,.12)}input,textarea,select{width:100%;border:1px solid rgba(148,163,184,.22);border-radius:14px;background:rgba(2,6,23,.52);color:var(--text);padding:12px 13px;outline:none}textarea{min-height:92px;resize:vertical}.grid{display:grid;grid-template-columns:280px 1fr;gap:18px}.panel{padding:20px}.muted{color:var(--muted)}.tag{display:inline-flex;padding:5px 8px;border-radius:999px;background:rgba(56,189,248,.12);color:#bae6fd;font-size:12px;margin:0 6px 6px 0}.card{padding:18px;border:1px solid var(--line);border-radius:22px;background:rgba(15,23,42,.62);margin-bottom:14px}.card h3{margin:0 0 8px}.card p{color:#cbd5e1;line-height:1.7}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:900px){.grid,.list{grid-template-columns:1fr}.header{align-items:flex-start;flex-direction:column}}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item h3{margin:0 0 6px}.item p{margin:0;color:var(--muted)}.help{padding:16px;border-radius:18px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.18);line-height:1.8}@media(max-width:800px){.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header glass">
+    <div class="brand"><div class="logo">AD</div><div><h1>后台录入系统</h1><p>新增 / 编辑 / 导入 / 导出 data.json</p></div></div>
+    <nav class="nav"><a href="index.html">返回前台</a></nav>
+  </header>
+
+  <main class="grid">
+    <section class="panel glass">
+      <h2 id="formTitle">新增问题</h2>
+      <div class="help">保存后会先存在当前浏览器里。要让前台正式更新，请点击“导出 data.json”，然后用导出的文件替换原来的 data.json。</div>
+      <div class="formgrid" style="margin-top:14px">
+        <input id="title" class="full" placeholder="问题标题，例如：接口返回 500 怎么处理？">
+        <input id="category" placeholder="分类，例如：接口问题">
+        <input id="priority" placeholder="优先级，例如：高频 / 常见 / 进阶">
+        <input id="tags" class="full" placeholder="标签，用逗号分隔，例如：API,500,日志">
+        <textarea id="desc" class="full" placeholder="问题现象 / 描述"></textarea>
+        <textarea id="answer" class="full" placeholder="标准判断 / 简短答案"></textarea>
+        <textarea id="steps" class="full" placeholder="处理步骤，一行一个"></textarea>
+        <textarea id="commands" class="full" placeholder="相关命令，一行一个，可不填"></textarea>
+        <textarea id="reply" class="full" placeholder="标准回复话术"></textarea>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" onclick="saveItem()">保存问题</button>
+        <button class="btn" onclick="clearForm()">清空表单</button>
+      </div>
+    </section>
+
+    <aside class="panel glass">
+      <h2>数据操作</h2>
+      <div class="toolbar">
+        <button class="btn primary" onclick="exportJSON()">导出 data.json</button>
+        <label class="btn">导入 data.json<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
+        <button class="btn danger" onclick="clearLocal()">清空本地缓存</button>
+      </div>
+      <p class="muted">重点：浏览器不能直接替你改服务器上的 data.json，所以需要“导出 → 替换原文件”。</p>
+      <h3>以后你主要改哪里？</h3>
+      <p class="muted">只在这个后台填内容；正式发布时，只替换 <b>data.json</b>。</p>
+    </aside>
+  </main>
+
+  <section class="panel glass" style="margin-top:18px">
+    <h2>当前问题列表 <span class="muted" id="count"></span></h2>
+    <div id="list"></div>
+  </section>
+</div>
+
+<script>
+const STORAGE_KEY='tech_support_kb';
+let data=[], editingId=null;
+
+async function init(){
+  const local=localStorage.getItem(STORAGE_KEY);
+  if(local){data=JSON.parse(local);render();return;}
+  try{const res=await fetch('data.json?time='+Date.now());data=await res.json();}
+  catch(e){data=[];alert('没有读取到 data.json，可直接新增后导出。')}
+  persist();render();
+}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
+function val(id){return document.getElementById(id).value.trim();}
+function arr(id){return val(id).split(/\n|,/).map(x=>x.trim()).filter(Boolean);}
+function saveItem(){
+  if(!val('title')){alert('请填写问题标题');return;}
+  const item={
+    id: editingId || Date.now(),
+    title: val('title'),
+    category: val('category')||'未分类',
+    priority: val('priority')||'常见',
+    tags: arr('tags'),
+    desc: val('desc'),
+    answer: val('answer'),
+    steps: arr('steps'),
+    commands: arr('commands'),
+    reply: val('reply'),
+    updated: new Date().toISOString().slice(0,10)
+  };
+  if(editingId) data=data.map(x=>x.id===editingId?item:x); else data.unshift(item);
+  persist(); clearForm(); render();
+}
+function editItem(id){
+  const x=data.find(i=>i.id===id); if(!x)return;
+  editingId=id; document.getElementById('formTitle').textContent='编辑问题';
+  ['title','category','priority','desc','answer','reply'].forEach(k=>document.getElementById(k).value=x[k]||'');
+  document.getElementById('tags').value=(x.tags||[]).join(',');
+  document.getElementById('steps').value=(x.steps||[]).join('\n');
+  document.getElementById('commands').value=(x.commands||[]).join('\n');
+  scrollTo({top:0,behavior:'smooth'});
+}
+function deleteItem(id){if(confirm('确定删除这条问题吗？')){data=data.filter(x=>x.id!==id);persist();render();}}
+function clearForm(){
+  editingId=null; document.getElementById('formTitle').textContent='新增问题';
+  document.querySelectorAll('input,textarea').forEach(el=>el.value='');
+}
+function render(){
+  document.getElementById('count').textContent=`（${data.length} 条）`;
+  document.getElementById('list').innerHTML=data.map(x=>`
+    <div class="card item">
+      <div><h3>${x.title}</h3><p>${x.category} · ${x.priority} · 更新：${x.updated||''}</p><p>${x.desc||''}</p></div>
+      <div class="toolbar"><button class="btn" onclick="editItem(${x.id})">编辑</button><button class="btn danger" onclick="deleteItem(${x.id})">删除</button></div>
+    </div>`).join('') || '<p class="muted">暂无数据。</p>';
+}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='data.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function importJSON(event){
+  const file=event.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{try{data=JSON.parse(e.target.result);persist();render();alert('导入成功');}catch(err){alert('JSON 格式错误');}};
+  reader.readAsText(file,'utf-8');
+}
+function clearLocal(){if(confirm('清空后会重新读取 data.json，确定吗？')){localStorage.removeItem(STORAGE_KEY);location.reload();}}
+init();
+</script>
+</body>
+</html>
