@@ -10,7 +10,11 @@
     "desc": "日常群发邮件模板审核",
     "answer": "群发模板审核要求\n===\n + 标题\n  - 不能过长，容易数据库出错\n  - 可用变量：{{ Greeting }}\n + 正文（HTML Body）部分\n  - {{ Salutation }} 称呼语，会生成形如：Dear Prof. xxx\n  - {{ Opening }} 开场白，寒暄语，会生成形如：I hope this email finds you well.\n  - {{ ClosingPhrase }} 结束寒暄语，会生成形如：I am looking forward to...\n  - {{ ClosingSalutation }} 结束称呼语，会生成形如：Best Regards\n  - 邮件本身内容要放在{{ Opening }}和{{ ClosingPhrase }}中间\n  - 最后{{ ClosingSalutation }}下面放落款\n  - TXT Body 和 HTML Body 保持一致\n + 变量\n  - 所有新人首次使用变量，需要提醒一下必须测试一封\n  - 常用变量{{ Note }}\n  - 出现多个变量时，需要提醒发之前测试一封，确认会用\n + 敏感词\n  - 所有新人模板出现spam words都要提醒改一改\n  - 敏感词过多，也要提醒改一改\n + 链接\n  - 所有模板中必须要有链接，例如特刊推文需加主站特刊详情页链接\n + 落款\n  - 落款需统一，需包含邮箱地址，一般跟设置的reply to 一致",
     "steps": [
-      "看上下文是否一致，看变量是否正确，看有没有和变量重复的话术，看落款有没有邮箱，初次使用或者新人提议让他们测试邮件"
+      "看上下文是否一致",
+      "看变量是否正确",
+      "看有没有和变量重复的话术",
+      "看落款有没有邮箱",
+      "初次使用或者新人提议让他们测试邮件"
     ],
     "commands": [],
     "reply": "",
