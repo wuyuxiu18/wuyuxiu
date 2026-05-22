@@ -324,15 +324,30 @@ body:before{
 
 .answer-preview{
   width:100%;
-  margin-top:6px;
+  margin-top:8px;
   color:#cbd5e1;
   line-height:1.72;
   white-space:pre-wrap;
   word-break:break-word;
-  display:-webkit-box;
-  -webkit-line-clamp:4;
-  -webkit-box-orient:vertical;
+
+  max-height:170px;
   overflow:hidden;
+
+  position:relative;
+}
+.answer-preview:after{
+  content:"...";
+  position:absolute;
+  right:0;
+  bottom:0;
+
+  padding-left:20px;
+
+  background:linear-gradient(
+    to right,
+    transparent,
+    rgba(15,23,42,.98) 45%
+  );
 }
 
 .meta{
