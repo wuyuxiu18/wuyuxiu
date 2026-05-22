@@ -6,7 +6,6 @@
 <title>AI 技术接待中心</title>
 
 <style>
-
 :root{
   --bg:#050816;
   --panel:rgba(15,23,42,.82);
@@ -14,23 +13,22 @@
   --text:#e5e7eb;
   --muted:#94a3b8;
   --blue:#38bdf8;
-  --purple:#818cf8;
-  --green:#22c55e;
+  --purple:#a78bfa;
+  --green:#86efac;
+  --green2:#34d399;
 }
 
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
   min-height:100vh;
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
   color:var(--text);
-
   background:
-    radial-gradient(circle at 10% 8%,rgba(56,189,248,.22),transparent 30%),
-    radial-gradient(circle at 88% 0%,rgba(129,140,248,.22),transparent 35%),
+    radial-gradient(circle at 8% 8%,rgba(56,189,248,.20),transparent 30%),
+    radial-gradient(circle at 88% 0%,rgba(167,139,250,.18),transparent 34%),
+    radial-gradient(circle at 50% 110%,rgba(52,211,153,.10),transparent 30%),
     var(--bg);
 }
 
@@ -39,19 +37,17 @@ body:before{
   position:fixed;
   inset:0;
   pointer-events:none;
-
   background-image:
-    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:46px 46px;
-  mask-image:linear-gradient(to bottom,#000,transparent 85%);
+  mask-image:linear-gradient(to bottom,#000,transparent 86%);
 }
 
 .wrap{
   position:relative;
   z-index:1;
-  width:min(1400px,calc(100% - 30px));
+  width:min(1520px,calc(100% - 30px));
   margin:0 auto;
   padding:24px 0;
 }
@@ -69,7 +65,7 @@ body:before{
   justify-content:space-between;
   align-items:center;
   gap:18px;
-  padding:22px;
+  padding:20px 22px;
   margin-bottom:18px;
 }
 
@@ -80,8 +76,8 @@ body:before{
 }
 
 .logo{
-  width:48px;
-  height:48px;
+  width:50px;
+  height:50px;
   border-radius:16px;
   display:grid;
   place-items:center;
@@ -101,24 +97,82 @@ body:before{
   font-size:13px;
 }
 
+.nav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:0 16px;
+  border-radius:14px;
+  border:1px solid rgba(56,189,248,.25);
+  color:#e0f2fe;
+  background:rgba(56,189,248,.1);
+  text-decoration:none;
+}
+
 .hero{
-  padding:34px;
+  position:relative;
+  overflow:hidden;
+  padding:28px 34px 32px;
   margin-bottom:18px;
+  background:
+    radial-gradient(circle at 82% 12%,rgba(56,189,248,.26),transparent 24%),
+    linear-gradient(135deg,rgba(15,23,42,.92),rgba(12,29,53,.82));
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  right:-90px;
+  top:-120px;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,.32),transparent 68%);
+  filter:blur(4px);
+}
+
+.hero-inner{
+  position:relative;
+  z-index:1;
+}
+
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 11px;
+  border-radius:999px;
+  border:1px solid rgba(52,211,153,.35);
+  color:#bbf7d0;
+  background:rgba(34,197,94,.12);
+  font-size:13px;
+}
+
+.status-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green2);
+  box-shadow:0 0 0 6px rgba(52,211,153,.13);
 }
 
 .hero h2{
-  font-size:clamp(34px,5vw,60px);
-  line-height:1.05;
-  margin:14px 0;
-
+  max-width:1180px;
+  font-size:clamp(34px,4vw,54px);
+  line-height:1.06;
+  letter-spacing:-.045em;
+  margin:18px 0 12px;
   background:linear-gradient(90deg,#e0f2fe,#7dd3fc,#c4b5fd);
   -webkit-background-clip:text;
   color:transparent;
 }
 
 .hero p{
+  max-width:1080px;
   color:var(--muted);
-  line-height:1.8;
+  line-height:1.85;
+  margin:0;
 }
 
 .search{
@@ -129,8 +183,8 @@ body:before{
   width:100%;
   padding:16px 18px;
   border-radius:18px;
-  border:1px solid rgba(148,163,184,.22);
-  background:rgba(2,6,23,.52);
+  border:1px solid rgba(148,163,184,.24);
+  background:rgba(2,6,23,.42);
   color:white;
   outline:none;
   font-size:15px;
@@ -138,12 +192,17 @@ body:before{
 
 .grid{
   display:grid;
-  grid-template-columns:280px 1fr;
+  grid-template-columns:280px minmax(0,1fr);
   gap:18px;
 }
 
 .panel{
   padding:20px;
+}
+
+.panel h3{
+  margin:0 0 18px;
+  font-size:22px;
 }
 
 .category button{
@@ -173,6 +232,32 @@ body:before{
   font-weight:700;
 }
 
+.btn.green{
+  color:#052e1a;
+  background:linear-gradient(135deg,#86efac,#34d399);
+  border:0;
+  font-weight:700;
+}
+
+.cat-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:12px;
+}
+
+.cat-count{
+  min-width:24px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(2,6,23,.25);
+  color:inherit;
+  opacity:.85;
+  font-size:12px;
+  text-align:center;
+}
+
 .toolbar{
   display:flex;
   gap:12px;
@@ -183,28 +268,39 @@ body:before{
 
 .list{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
+  grid-template-columns:1fr;
+  gap:16px;
 }
 
 .card{
-  padding:22px;
+  position:relative;
+  padding:20px 24px;
   border-radius:24px;
   border:1px solid var(--line);
-  background:rgba(15,23,42,.62);
-
+  background:
+    radial-gradient(circle at 82% 18%,rgba(56,189,248,.08),transparent 32%),
+    rgba(15,23,42,.62);
   transition:.25s;
   cursor:pointer;
+  min-height:148px;
 }
 
 .card:hover{
-  transform:translateY(-4px);
-  border-color:rgba(56,189,248,.35);
+  transform:translateY(-3px);
+  border-color:rgba(56,189,248,.38);
+  background:
+    radial-gradient(circle at 82% 18%,rgba(56,189,248,.13),transparent 32%),
+    rgba(15,23,42,.78);
+}
+
+.card:after{
+  display:none;
 }
 
 .card h3{
-  margin:0 0 14px;
+  margin:8px 0 10px;
   font-size:26px;
+  line-height:1.3;
 }
 
 .tag{
@@ -217,14 +313,22 @@ body:before{
   margin:0 8px 8px 0;
 }
 
-.answer-preview{
-  margin-top:14px;
-  color:#cbd5e1;
-  line-height:1.9;
-
+.preview-desc{
+  width:100%;
+  margin-top:6px;
+  color:#dbeafe;
+  line-height:1.65;
   white-space:pre-wrap;
   word-break:break-word;
+}
 
+.answer-preview{
+  width:100%;
+  margin-top:6px;
+  color:#cbd5e1;
+  line-height:1.72;
+  white-space:pre-wrap;
+  word-break:break-word;
   display:-webkit-box;
   -webkit-line-clamp:4;
   -webkit-box-orient:vertical;
@@ -232,7 +336,7 @@ body:before{
 }
 
 .meta{
-  margin-top:18px;
+  margin-top:12px;
   color:#64748b;
   font-size:13px;
 }
@@ -240,17 +344,13 @@ body:before{
 .modal{
   position:fixed;
   inset:0;
-  background:rgba(2,6,23,.72);
-
+  background:rgba(2,6,23,.76);
   display:none;
   align-items:center;
   justify-content:center;
-
   z-index:99;
-
-  padding:20px;
-
-  backdrop-filter:blur(10px);
+  padding:18px;
+  backdrop-filter:blur(12px);
 }
 
 .modal.show{
@@ -259,68 +359,136 @@ body:before{
 
 .modalbox{
   width:min(980px,100%);
-  max-height:90vh;
+  max-height:88vh;
   overflow:auto;
+  padding:20px;
+}
 
-  padding:28px;
+.modal-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:14px;
+}
+
+.modal-title h1{
+  margin:0 0 8px;
+  font-size:28px;
+  line-height:1.25;
+}
+
+.modal-meta{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:4px;
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.detail-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+  align-items:start;
+}
+
+.modal-section{
+  padding:14px 18px;
+  border-radius:18px;
+  border:1px solid rgba(148,163,184,.12);
+  background:rgba(2,6,23,.35);
+  align-self:start;
+}
+
+.modal-section h3{
+  margin:0 0 10px;
+  font-size:20px;
+  color:var(--green);
 }
 
 .modal-content{
   white-space:pre-wrap;
   word-break:break-word;
-  line-height:2;
+  line-height:1.55;
   color:#d6e3f1;
+  font-size:15px;
 }
 
-.modal-section{
-  margin-top:22px;
-  padding:22px;
-  border-radius:22px;
-  border:1px solid rgba(148,163,184,.12);
-  background:rgba(2,6,23,.35);
+.modal-section ol{
+  margin:6px 0 0;
+  padding-left:22px;
 }
 
-.modal-section h3{
-  margin-top:0;
-  margin-bottom:14px;
-  font-size:24px;
+.modal-section li{
+  margin-bottom:3px;
+}
+.modal-section ol.modal-content{
+  margin-top:4px;
+  margin-bottom:0;
+  padding-left:22px;
+}
+.reply-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
+.reply-title h3{
+  margin-bottom:0;
+}
+.step-list{
+  margin:0;
+  padding-left:22px;
+  line-height:1.65;
+  color:#d6e3f1;
+  font-size:15px;
+}
+
+.step-list li{
+  margin:0 0 6px;
+}
 pre{
+  margin:0;
   background:#020617;
   border:1px solid rgba(148,163,184,.15);
   border-radius:16px;
-  padding:16px;
+  padding:14px;
   overflow:auto;
   color:#d1fae5;
+  line-height:1.7;
 }
 
-.copy-btn{
-  margin-top:16px;
+.toast{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:120;
+  display:none;
+  padding:12px 16px;
+  border-radius:14px;
+  color:#ecfeff;
+  background:rgba(15,23,42,.95);
+  border:1px solid rgba(52,211,153,.35);
+  box-shadow:0 24px 80px rgba(0,0,0,.35);
+}
+
+.toast.show{
+  display:block;
 }
 
 @media(max-width:900px){
-
-  .grid{
-    grid-template-columns:1fr;
-  }
-
-  .list{
-    grid-template-columns:1fr;
-  }
-
-}
-.nav a{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:42px;
-  padding:0 15px;
-  border-radius:14px;
-  border:1px solid rgba(56,189,248,.25);
-  color:#e0f2fe;
-  background:rgba(56,189,248,.1);
-  text-decoration:none;
+  .grid{grid-template-columns:1fr}
+  .header{align-items:flex-start;flex-direction:column}
+  .modal-top{flex-direction:column}
+  .card{padding-right:24px}
+  .card:after{display:none}
 }
 </style>
 </head>
@@ -330,130 +498,115 @@ pre{
 <div class="wrap">
 
 <header class="header glass">
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>AI 技术接待中心</h1>
+      <p>静态知识库 · data.json 驱动</p>
+    </div>
+  </div>
 
-<div class="brand">
-<div class="logo">AI</div>
-
-<div>
-<h1>AI 技术接待中心</h1>
-<p>静态知识库 · data.json 驱动</p>
-</div>
-</div>
-
-<nav class="nav">
-  <a href="admin.html">进入后台录入</a>
-</nav>
-
+  <nav class="nav">
+    <a href="admin.html">进入后台录入</a>
+  </nav>
 </header>
 
 <section class="hero glass">
+  <div class="hero-inner">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      接待系统在线 · 标准问答库已加载
+    </div>
 
-<p style="color:#94a3b8">Technical Reception Console</p>
+    <h2>AI 技术接待中心<br>快速定位问题，输出标准回复。</h2>
 
-<h2>快速搜索问题，输出标准回复</h2>
+    <p>
+      适用于售前技术咨询、客户支持、运维排障、内部培训、工单预处理。输入关键词即可从本地知识库中匹配标准答案。
+    </p>
 
-<p>
-适用于售前技术咨询、客户支持、运维排障、内部培训、工单预处理。
-</p>
-
-<div class="search">
-<input id="search" placeholder="搜索：接口500、数据库连接失败、Docker、权限...">
-</div>
-
+    <div class="search">
+      <input id="search" placeholder="搜索：接口500、数据库连接失败、群发邮件、权限...">
+    </div>
+  </div>
 </section>
 
 <main class="grid">
+  <aside class="panel glass">
+    <h3>分类</h3>
+    <div id="categories" class="category"></div>
+  </aside>
 
-<aside class="panel glass">
+  <section>
+    <div class="toolbar">
+      <button class="btn primary" onclick="resetFilter()">全部问题</button>
+      <span id="count" style="color:#94a3b8"></span>
+    </div>
 
-<h3>分类</h3>
-
-<div id="categories" class="category"></div>
-
-</aside>
-
-<section>
-
-<div class="toolbar">
-<button class="btn primary" onclick="resetFilter()">全部问题</button>
-<span id="count" style="color:#94a3b8"></span>
-</div>
-
-<div id="cards" class="list"></div>
-
-</section>
-
+    <div id="cards" class="list"></div>
+  </section>
 </main>
 
 </div>
 
 <div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()">
-
-<div class="modalbox glass">
-
-<div style="display:flex;justify-content:flex-end">
-<button class="btn" onclick="closeModal()">关闭</button>
+  <div class="modalbox glass">
+    <div id="detail"></div>
+  </div>
 </div>
 
-<div id="detail"></div>
-
-</div>
-
-</div>
+<div id="toast" class="toast">已复制话术</div>
 
 <script>
-
 let knowledgeBase=[];
 let currentCategory='全部';
 let keyword='';
 
+function escapeHTML(value){
+  return String(value ?? '')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#039;');
+}
+
+function escapeAttr(value){
+  return escapeHTML(value).replace(/`/g,'&#096;');
+}
+
 async function loadData(){
-
   try{
-
     const res=await fetch('data.json?time='+Date.now());
-
     knowledgeBase=await res.json();
-
   }catch(e){
-
     document.getElementById('cards').innerHTML=`
       <div class="card">
         <h3>读取 data.json 失败</h3>
-        <p>
-          请使用 VS Code + Live Server 打开项目。
-        </p>
+        <p class="preview-desc">请使用 VS Code + Live Server 打开项目，或者部署到 GitHub Pages 后访问。</p>
       </div>
     `;
-
     return;
   }
-
   render();
 }
 
-function cats(){
+function getCategories(){
+  const names=['全部',...new Set(knowledgeBase.map(x=>x.category||'未分类'))];
 
-  return [
-    '全部',
-    ...new Set(knowledgeBase.map(x=>x.category||'未分类'))
-  ];
+  return names.map(name=>{
+    const count = name === '全部'
+      ? knowledgeBase.length
+      : knowledgeBase.filter(x=>(x.category||'未分类')===name).length;
+
+    return {name,count};
+  });
 }
 
 function filtered(){
-
   return knowledgeBase.filter(x=>{
-
     const pool=[
-      x.title,
-      x.category,
-      x.priority,
-      x.desc,
-      x.answer,
-      x.reply,
-      ...(x.tags||[]),
-      ...(x.steps||[]),
-      ...(x.commands||[])
+      x.title,x.category,x.priority,x.desc,x.answer,x.reply,
+      ...(x.tags||[]),...(x.steps||[]),...(x.commands||[])
     ].join(' ').toLowerCase();
 
     return (
@@ -461,218 +614,152 @@ function filtered(){
       &&
       (!keyword||pool.includes(keyword.toLowerCase()))
     );
-
   });
-
 }
 
 function render(){
-
   document.getElementById('categories').innerHTML=
-    cats().map(c=>`
+    getCategories().map(c=>`
       <button
-        class="btn ${c===currentCategory?'primary':''}"
-        onclick="currentCategory='${c}';render()"
+        class="btn ${c.name===currentCategory?'primary':''}"
+        onclick="currentCategory='${escapeAttr(c.name)}';render()"
       >
-        ${c}
+        <span class="cat-inner">
+          <span>${escapeHTML(c.name)}</span>
+          <span class="cat-count">${c.count}</span>
+        </span>
       </button>
     `).join('');
 
   const arr=filtered();
+  document.getElementById('count').textContent=`共 ${arr.length} 条`;
 
-  document.getElementById('count').textContent=
-    `共 ${arr.length} 条`;
-
-  document.getElementById('cards').innerHTML=
-
-    arr.length ?
-
-    arr.map(x=>`
-
-      <article class="card">
-
-        <div onclick="openDetail(${x.id})">
-
-          <div>
-            ${(x.tags||[]).map(t=>`
-              <span class="tag">${t}</span>
-            `).join('')}
-          </div>
-
-          <h3>${x.title}</h3>
-
-          <div class="answer-preview">
-            ${x.answer||''}
-          </div>
-
-          <div class="meta">
-            ${x.category||''}
-            ·
-            ${x.priority||''}
-            ·
-            更新：${x.updated||''}
-          </div>
-
+  document.getElementById('cards').innerHTML = arr.length
+    ? arr.map(x=>`
+      <article class="card" onclick="openDetail(${Number(x.id)})">
+        <div>
+          ${(x.tags||[]).map(t=>`<span class="tag">${escapeHTML(t)}</span>`).join('')}
         </div>
 
-        <div style="margin-top:18px">
+        <h3>${escapeHTML(x.title)}</h3>
 
-          <button
-            class="btn primary"
-            onclick="event.stopPropagation();openDetail(${x.id})"
-          >
-            查看详情
-          </button>
+        <div class="preview-desc">${escapeHTML(x.desc || '暂无问题现象描述')}</div>
 
+        <div class="answer-preview">${escapeHTML(x.answer || '')}</div>
+
+        <div class="meta">
+          ${escapeHTML(x.category||'')}
+          ·
+          ${escapeHTML(x.priority||'')}
+          ·
+          更新：${escapeHTML(x.updated||'')}
         </div>
-
       </article>
-
     `).join('')
-
-    :
-
-    `
-      <div class="card">
-        <h3>没有找到结果</h3>
-      </div>
-    `;
+    : `<div class="card"><h3>没有找到结果</h3></div>`;
 }
 
 function openDetail(id){
-
-  const x=knowledgeBase.find(i=>i.id===id);
-
+  const x=knowledgeBase.find(i=>Number(i.id)===Number(id));
   if(!x)return;
 
   document.getElementById('detail').innerHTML=`
-
-    <h1>${x.title}</h1>
-
-    <div style="margin-top:14px">
-      ${(x.tags||[]).map(t=>`
-        <span class="tag">${t}</span>
-      `).join('')}
-    </div>
-
-    <div class="modal-section">
-
-      <h3>问题现象</h3>
-
-      <div class="modal-content">
-        ${x.desc||''}
+    <div class="modal-top">
+      <div class="modal-title">
+        <h1>${escapeHTML(x.title)}</h1>
+        <div>
+          ${(x.tags||[]).map(t=>`<span class="tag">${escapeHTML(t)}</span>`).join('')}
+        </div>
+        <div class="modal-meta">
+          ${escapeHTML(x.category||'')}
+          ·
+          ${escapeHTML(x.priority||'')}
+          ·
+          更新：${escapeHTML(x.updated||'')}
+        </div>
       </div>
 
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">关闭</button>
+      </div>
     </div>
 
-    <div class="modal-section">
-
-      <h3>标准判断</h3>
-
-      <div class="modal-content">
-        ${x.answer||''}
+    <div class="detail-grid">
+      <div class="modal-section">
+        <h3>问题现象</h3>
+        <div class="modal-content">${escapeHTML(x.desc||'暂无问题现象')}</div>
       </div>
 
-    </div>
-
-    <div class="modal-section">
-
-      <h3>处理步骤</h3>
-
-      <ol class="modal-content">
-
-        ${(x.steps||[]).map(s=>`
-          <li>${s}</li>
-        `).join('')}
-
-      </ol>
-
-    </div>
-
-    <div class="modal-section">
-
-      <div style="
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        gap:12px;
-        flex-wrap:wrap;
-      ">
-
-        <h3>标准回复话术</h3>
-
-        <button
-          class="btn primary copy-btn"
-          onclick="copyReply(\`${(x.reply||'').replace(/`/g,'\\`')}\`)"
-        >
-          复制话术
-        </button>
-
+      <div class="modal-section">
+        <h3>标准判断</h3>
+        <div class="modal-content">${escapeHTML(x.answer||'暂无标准判断')}</div>
       </div>
 
-      <div class="modal-content">
-        ${x.reply||''}
+      <div class="modal-section">
+        <h3>处理步骤</h3>
+        <ol class="step-list">
+          ${(x.steps||[]).length
+            ? (x.steps||[]).map(s=>`<li>${escapeHTML(s)}</li>`).join('')
+            : '<li>暂无处理步骤</li>'
+          }
+        </ol>
       </div>
 
+      ${(x.commands||[]).length
+        ? `
+          <div class="modal-section">
+            <h3>相关命令</h3>
+            <pre>${escapeHTML((x.commands||[]).join('\n'))}</pre>
+          </div>
+        `
+        : ''
+      }
+
+      <div class="modal-section">
+        <div class="reply-title">
+          <h3>标准回复话术</h3>
+          <button class="btn green" onclick="copyReplyById(${Number(x.id)})">复制话术</button>
+        </div>
+
+        <div class="modal-content" style="margin-top:10px">${escapeHTML(x.reply||'暂无标准回复话术')}</div>
+      </div>
     </div>
-
-    ${(x.commands||[]).length?
-
-    `
-
-    <div class="modal-section">
-
-      <h3>相关命令</h3>
-
-      <pre>${x.commands.join('\n')}</pre>
-
-    </div>
-
-    `
-
-    :''}
-
   `;
 
   document.getElementById('modal').classList.add('show');
 }
 
 function closeModal(){
-
   document.getElementById('modal').classList.remove('show');
-
 }
 
-function copyReply(text){
-
-  navigator.clipboard.writeText(text);
-
-  alert('话术已复制');
-
+function copyReplyById(id){
+  const x=knowledgeBase.find(i=>Number(i.id)===Number(id));
+  const text=x?.reply || '';
+  navigator.clipboard.writeText(text).then(()=>{
+    const toast=document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),1300);
+  });
 }
 
 function resetFilter(){
-
   currentCategory='全部';
-
   keyword='';
-
   document.getElementById('search').value='';
-
   render();
-
 }
 
 document.getElementById('search').addEventListener('input',e=>{
-
   keyword=e.target.value;
-
   render();
+});
 
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
 });
 
 loadData();
-
 </script>
 
 </body>
